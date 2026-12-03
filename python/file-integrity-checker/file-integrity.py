@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""File Integrity Checker v2.0."""
+#File Integrity Checker v2.0.
 
 import argparse
 import logging
