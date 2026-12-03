@@ -1,0 +1,27 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Static analysis
+.ruff_cache/
+
+# IDE configuration
+.vscode/
+
+# Local test artefacts
+demo-evidence/
+baseline.json
+report.json
+report.csv
+
+# Operating system files
+.DS_Store
+Thumbs.db
