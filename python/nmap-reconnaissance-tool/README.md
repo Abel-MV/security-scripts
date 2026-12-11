@@ -33,31 +33,6 @@ The tool wraps Nmap rather than implementing its own port scanner or vulnerabili
 - Code coverage and Ruff validation.
 - GitHub Actions continuous integration.
 
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Command-line input] --> B[network-recon.py]
-    B --> C[validation.py]
-    C --> D[scanner.py]
-    D --> E[Nmap]
-    E --> F[XML results]
-    F --> G[reporting.py]
-    G --> H[Terminal output]
-    G --> I[TXT report]
-    G --> J[JSON report]
-    G --> K[CSV report]
-
-    classDef cli fill:#164e63,stroke:#22d3ee,color:#fff
-    classDef module fill:#14532d,stroke:#4ade80,color:#fff
-    classDef scan fill:#4c1d95,stroke:#c084fc,color:#fff
-    classDef output fill:#78350f,stroke:#fbbf24,color:#fff
-
-    class A,B cli
-    class C,D,G module
-    class E,F scan
-    class H,I,J,K output
-```
 
 ### Project Structure
 
