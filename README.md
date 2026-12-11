@@ -1,3 +1,4 @@
+
 # Security Scripts & Automation
 
 A collection of cybersecurity scripts and automation tools developed to practise programming, network reconnaissance, file integrity verification and system administration.
@@ -23,10 +24,10 @@ Each published tool includes its source code, usage instructions, technical docu
 
 | Tool | Description | Status |
 |---|---|---|
-| [Nmap Reconnaissance Tool](python/nmap-reconnaissance-tool/) | Automates TCP port scanning, service detection and TXT report generation using Nmap. | Completed — v1.0 |
+| [Nmap Reconnaissance Tool](python/nmap-reconnaissance-tool/) | Modular network reconnaissance tool supporting TCP scanning, service detection, XML processing and TXT/JSON/CSV reporting. | Completed — v2.0 |
 | [File Integrity Checker](python/file-integrity-checker/) | Modular integrity verification tool supporting multiple hash algorithms, directory baselines, change detection and JSON/CSV reporting. | Completed — v2.0 |
 
-Both tools are publicly available with source code, technical documentation and supporting validation evidence.
+Both tools are publicly available with source code, automated tests, technical documentation and supporting validation evidence.
 
 Additional programming languages will be introduced as new tools are developed, tested and documented.
 
@@ -34,25 +35,55 @@ Additional programming languages will be introduced as new tools are developed, 
 
 ### 1. Nmap Reconnaissance Tool
 
-A Python command-line application designed to automate basic network reconnaissance using Nmap.
+[![Nmap Reconnaissance Tool CI](https://github.com/Abel-MV/security-scripts/actions/workflows/nmap-recon-tests.yml/badge.svg?branch=main)](https://github.com/Abel-MV/security-scripts/actions/workflows/nmap-recon-tests.yml)
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
+![Tests](https://img.shields.io/badge/tests-68%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/module%20coverage-100%25-brightgreen)
+
+A modular Python command-line application designed to automate IPv4 network reconnaissance using Nmap, process structured XML results and generate reports for network security analysis.
 
 **Features**
 
 - IPv4 address validation.
-- Configurable TCP port selection.
+- TCP port validation, sorting and duplicate removal.
 - TCP Connect scanning (`-sT`).
 - Service version detection (`-sV`).
-- Optional TXT report generation.
+- Configurable scan timeout.
+- Structured XML processing.
+- Grouped port result processing.
+- Compact terminal output and port state summaries.
+- TXT, JSON and CSV report generation.
 - Protection against overwriting existing reports.
-- Error handling for invalid input, unavailable executables and scan timeouts.
+- Output filename validation before scanning.
+- Verbose logging and controlled error handling.
+- Automated unit and CLI integration testing.
+- Continuous integration through GitHub Actions.
 
-**Technologies:** Python 3, Nmap, `argparse`, `ipaddress`, `subprocess` and `pathlib`.
+**Technologies:** Python 3, Nmap, `argparse`, `ipaddress`, `subprocess`, `pathlib`, `xml.etree.ElementTree`, `json`, `csv`, `logging`, Pytest, pytest-cov, Ruff and GitHub Actions.
+
+**Technical Validation**
+
+| Validation | Result |
+|---|---|
+| Local automated tests | 68/68 passed |
+| Remote automated tests | 68/68 passed |
+| Measured statement coverage | 100% |
+| Statements covered | 150/150 |
+| Ruff static analysis | Passed |
+| GitHub Actions | Passed |
+| Supporting evidence | 16 screenshots |
+
+Coverage applies to the validation, scanner and reporting modules. The CLI is validated through integration tests but is excluded from the coverage measurement.
 
 The tool executes Nmap through Python rather than implementing its own network scanning engine.
 
-**Status:** Completed — v1.0.
+It demonstrates how network reconnaissance, service enumeration and structured reporting can be integrated into reusable security automation workflows.
 
-**Validation:** Source code, documentation and four supporting evidence screenshots published.
+The tool is intended exclusively for authorised environments. Service version detection does not independently establish the existence of vulnerabilities.
+
+**Status:** Completed — v2.0.
+
+**Validation:** Source code, automated tests, documentation, sixteen supporting evidence screenshots and successful CI validation.
 
 [View Nmap Reconnaissance Tool](python/nmap-reconnaissance-tool/)
 
@@ -113,8 +144,10 @@ Projects are organised by programming language, with each tool maintained in its
 security-scripts/
 ├── .github/
 │   └── workflows/
-│       └── file-integrity-tests.yml
+│       ├── file-integrity-tests.yml
+│       └── nmap-recon-tests.yml
 ├── python/
 │   ├── nmap-reconnaissance-tool/
 │   └── file-integrity-checker/
 └── README.md
+```
