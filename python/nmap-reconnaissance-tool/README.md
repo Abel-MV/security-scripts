@@ -321,7 +321,23 @@ Workflow:
 
 `.github/workflows/nmap-recon-tests.yml`
 
-Remote workflow validation is pending initial publication of version 2.0.
+### GitHub Actions Validation
+
+The workflow was successfully validated on 11 December 2026.
+
+| Metric | Result |
+|---|---:|
+| Workflow status | Success |
+| Automated tests | 68/68 passed |
+| Statements covered | 150/150 |
+| Statement coverage (three core modules) | 100% |
+| Ruff validation | Passed |
+| Workflow duration | 18 seconds |
+
+### E16 — GitHub Actions Validation
+
+![E16 — GitHub Actions validation](evidence/E16-nmap-reconnaissance-tool-v2-github-actions.png)
+
 
 ## Security Considerations and Limitations
 
